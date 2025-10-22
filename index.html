@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <div class="brand">
+      <div class="logo">SJ</div>
+      <div>
+        <h1>Student Login</h1>
+        <p class="lead">Sign in to access your student dashboard, courses and grades.</p>
+      </div>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <div>
+        <label for="studentId">Student ID or Email</label>
+        <div class="input">
+          <input id="studentId" name="studentId" type="text" placeholder="e.g. 2025CS101 / you@school.edu" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <div class="input row">
+          <input id="password" name="password" type="password" placeholder="Enter your password" required>
+          <button type="button" class="secondary" aria-label="Toggle password visibility" onclick="togglePassword()">Show</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="small"><input type="checkbox" name="remember"> Remember me</label>
+        <a class="link" href="#">Forgot?</a>
+      </div>
+
+      <div style="margin-top:6px;">
+        <button class="btn" type="submit">Sign in</button>
+      </div>
+
+      <div class="footer">
+        <p class="hint">Don't have an account? <a class="link" href="register.html">Register</a></p>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const pw = document.getElementById('password');
+      const btn = event.currentTarget || document.querySelector('[aria-label="Toggle password visibility"]');
+      if (pw.type === 'password') {
+        pw.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        pw.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault(); // This is the most important line
+
+      const id = document.getElementById('studentId').value.trim();
+      const pw = document.getElementById('password').value;
+
+      if (!id || !pw) {
+        alert('Please enter both Student ID and password');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3001/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            studentId: id,
+            password: pw
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // On success, redirect to the dashboard
+          window.location.href = 'dashboard.html';
+        } else {
+          // Server responded with an error
+          alert('Login Failed: '.concat(data.message));
+        }
+      } catch (error) {
+        // Network error or server is down
+        console.error('Error during login:', error);
+        alert('Could not connect to the login service. Please try again later.');
+      }
+    });
+  </script>
+</body>
+</html>

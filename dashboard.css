@@ -1,0 +1,75 @@
+/* Keep the page content aligned to the top */
+body {
+  align-items: flex-start;
+}
+
+/* Style for the "Welcome" header */
+.dashboard-header {
+  color: var(--bg2);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 10px;
+}
+
+/* Style for the welcome paragraph */
+.welcome-text {
+  font-size: 15px;
+  color: rgba(230, 238, 248, 0.8);
+  line-height: 1.6;
+}
+
+/* Remove default list styles */
+.course-list {
+  list-style-type: none;
+  padding-left: 0;
+  margin-top: 24px;
+}
+
+/* Style each list item as a "card" */
+.course-list li {
+  background: var(--glass);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--accent);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer; /* --- NEW: Show a pointer on hover */
+}
+
+/* Add a subtle lift and glow on hover */
+.course-list li:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- NEW: Style for the "active" or "expanded" state --- */
+.course-list li.expanded {
+  border-left-color: var(--bg2); /* Change accent color when open */
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Style for the course title */
+.course-list li strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  display: block;
+}
+
+/* Style for the course description */
+.course-desc {
+  font-size: 14px;
+  color: rgba(230, 238, 248, 0.75);
+  margin: 0;
+  line-height: 1.5;
+  
+  /* --- NEW STYLES TO HIDE/SHOW --- */
+  display: none; /* Hide by default */
+  margin-top: 10px; /* Add space when it appears */
+}
+
+/* --- NEW: This rule shows the description when the li is expanded --- */
+.course-list li.expanded .course-desc {
+  display: block;
+}

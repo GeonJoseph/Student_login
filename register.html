@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Student Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <div class="brand">
+      <div class="logo">SJ</div>
+      <div>
+        <h1>Create Account</h1>
+        <p class="lead">Fill out the form to register a new student account.</p>
+      </div>
+    </div>
+
+    <form id="registerForm" autocomplete="on">
+      <div>
+        <label for="studentId">Student ID</label>
+        <div class="input">
+          <input id="studentId" name="studentId" type="text" placeholder="e.g. 2025CS102" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <div class="input">
+          <input id="email" name="email" type="email" placeholder="e.g. you@school.edu" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <div class="input row">
+          <input id="password" name="password" type="password" placeholder="Choose a strong password" required>
+        </div>
+      </div>
+
+      <div>
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input row">
+          <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-type your password" required>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" type="submit">Create Account</button>
+      </div>
+
+      <div class="footer">
+        <p class="hint">Already have an account? <a class="link" href="index.html">Sign in</a></p>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const id = document.getElementById('studentId').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      const pwConfirm = document.getElementById('confirmPassword').value;
+
+      // 1. Check if passwords match
+      if (pw !== pwConfirm) {
+        alert('Passwords do not match!');
+        return;
+      }
+      
+      // 2. Check for empty fields
+      if (!id || !email || !pw) {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      // 3. Send data to the new /register endpoint
+      try {
+        const response = await fetch('http://localhost:3001/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            studentId: id,
+            email: email,
+            password: pw
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          // Success!
+          alert('Registration Successful! You can now sign in.');
+          window.location.href = 'index.html'; // Send user to login page
+        } else {
+          // Error (e.g., user already exists)
+          alert('Registration Failed: ' + data.message);
+        }
+      } catch (error) {
+        console.error('Error during registration:', error);
+        alert('Could not connect to the registration service.');
+      }
+    });
+  </script>
+</body>
+</html>

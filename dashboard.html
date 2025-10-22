@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  
+</head>
+<body>
+  <main class="container" role="main">
+    <h1 class="dashboard-header">Welcome, Student!</h1>
+    
+    <p class="welcome-text">You are successfully logged in. This is your personal dashboard.</p>
+    
+    <div>
+      <h2>Your Courses</h2>
+
+      <ul class="course-list">
+        <li onclick="toggleCourse(this)">
+          <strong>Computer Networks</strong>
+          <p class="course-desc">Explore the fundamentals of data communication, from the OSI model to the TCP/IP protocols that power the internet.</p>
+        </li>
+        <li onclick="toggleCourse(this)">
+          <strong>Operating Systems</strong>
+          <p class="course-desc">Dive into the core of computing. Learn about process scheduling, memory management, and file systems.</p>
+        </li>
+        <li onclick="toggleCourse(this)">
+          <strong>Full-Stack Development</strong>
+          <p class="course-desc">Master both front-end and back-end. Build complete web applications from the user interface to the database.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <button class="btn" onclick="logout()">Sign Out</button>
+    </div>
+  </main>
+
+  <script>
+    function logout() {
+      // Sends the user back to the login page
+      alert("You have been signed out.");
+      window.location.href = 'index.html';
+    }
+
+    // --- NEW FUNCTION TO SHOW/HIDE DESCRIPTIONS ---
+    function toggleCourse(clickedItem) {
+      // Find out if the item we clicked is already open
+      const isAlreadyExpanded = clickedItem.classList.contains('expanded');
+
+      // First, find all course items and remove 'expanded' from all of them
+      // This collapses any item that is currently open
+      const allItems = document.querySelectorAll('.course-list li');
+      allItems.forEach(item => {
+        item.classList.remove('expanded');
+      });
+
+      // Now, if the item we clicked was NOT already open, add 'expanded'
+      // This will open it.
+      // If it WAS open, the code above already closed it.
+      if (!isAlreadyExpanded) {
+        clickedItem.classList.add('expanded');
+      }
+    }
+  </script>
+</body>
+</html>
